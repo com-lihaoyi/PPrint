@@ -41,23 +41,27 @@ object DerivationTests extends TestSuite{
 
       Check(ADT0(), "ADT0()")
     }
+    test("singleFieldWrapper"){
+      Check(Some(123), "Some(123)")
+      Check(Some(ADTs.ADTb(1, "x")), """Some(ADTb(i = 1, s = "x"))""")
+    }
     test("sealedHierarchies"){
       import DeepHierarchy._
       Check(
         AnQ(1),
-        "AnQ(i = 1)"
+        "AnQ(1)"
       )
       Check(
         AnQ(1): Q,
-        "AnQ(i = 1)"
+        "AnQ(1)"
       )
       Check(
         E(false),
-        "E(b = false)"
+        "E(false)"
       )
       Check(
         F(AnQ(1)): A,
-        "F(q = AnQ(i = 1))"
+        "F(AnQ(1))"
       )
     }
     test("varargs"){
@@ -72,7 +76,7 @@ object DerivationTests extends TestSuite{
     }
     test("genericADTs"){
       import GenericADTs._
-      Check(DeltaHardcoded.Remove("omg"), """Remove(key = "omg")""")
+      Check(DeltaHardcoded.Remove("omg"), """Remove("omg")""")
       Check(
         Delta.Insert(List("omg", "wtf"), (1, 0.2)),
         """Insert(key = List("omg", "wtf"), value = (1, 0.2))""",
@@ -90,7 +94,7 @@ object DerivationTests extends TestSuite{
 
       Check(
         DeltaHardcoded.Remove(List(1, 2, 3)): DeltaHardcoded[Seq[Int], String],
-        """Remove(key = List(1, 2, 3))"""
+        """Remove(List(1, 2, 3))"""
       )
       Check(
         Delta.Insert(List("omg", "wtf"), (1, 0.2)): Delta[List[String], (Int, Double)],
@@ -176,7 +180,7 @@ object DerivationTests extends TestSuite{
     test("test"){
       Check(
         C2(List(C1("hello", List("world")))),
-        """C2(results = List(C1(name = "hello", types = List("world"))))"""
+        """C2(List(C1(name = "hello", types = List("world"))))"""
       )
     }
     test("field name with backticks") {
